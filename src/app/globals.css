@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020205;
+  --foreground: #f0f4f8;
+  --card-bg: rgba(6, 8, 14, 0.45);
+  --border-glow: rgba(16, 185, 129, 0.15); /* Environmental neon green default */
+  --safe-glow: rgba(16, 185, 129, 0.35);
+  --warn-glow: rgba(249, 115, 22, 0.35);
+  --crit-glow: rgba(239, 68, 68, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: #020204;
+  color: #f0f4f8;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Subtle Interactive Starfield background using multiple layered shadows */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 15% 15%, #ffffff 100%, transparent),
+    radial-gradient(1.2px 1.2px at 45% 35%, rgba(255,255,255,0.7) 100%, transparent),
+    radial-gradient(2px 2px at 75% 65%, rgba(16, 185, 129, 0.4) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 25% 85%, rgba(6, 182, 212, 0.3) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 85% 25%, #ffffff 100%, transparent),
+    radial-gradient(2px 2px at 60% 90%, rgba(249, 115, 22, 0.25) 100%, transparent);
+  background-size: 800px 800px;
+  background-attachment: fixed;
+  opacity: 0.22;
+}
+
+/* Stunning Animated Green Aurora Glow in the space background */
+body::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: 30%;
+  width: 60%;
+  height: 55%;
+  z-index: -9;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.03) 40%, rgba(0,0,0,0) 70%);
+  filter: blur(80px);
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate(-10%, -10%) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(15%, 5%) scale(1.15);
+    opacity: 0.9;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.09) 0%, rgba(16, 185, 129, 0.04) 40%, rgba(0,0,0,0) 70%);
+  }
+  100% {
+    transform: translate(-5%, 15%) scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+/* Custom Scrollbar for SpaceX Control Center feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.15);
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+/* Scanline / Command Center CRT Overlay for deep industrial control feel */
+.mesh-bg {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+}
+
+/* Futuristic Scanline Effect overlay */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 999;
+  opacity: 0.2;
+}
+
+/* Glassmorphism panel styles */
+.glass-panel {
+  background: rgba(6, 8, 14, 0.45);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 
+    0 10px 40px -10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0px rgba(255, 255, 255, 0.08);
+}
+
+/* State Glow Shadows & Borders */
+.glow-safe {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.12), inset 0 0 15px rgba(16, 185, 129, 0.04);
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+.glow-warn {
+  box-shadow: 0 0 25px rgba(249, 115, 22, 0.12), inset 0 0 15px rgba(249, 115, 22, 0.04);
+  border-color: rgba(249, 115, 22, 0.25) !important;
+}
+
+.glow-crit {
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.12), inset 0 0 15px rgba(239, 68, 68, 0.04);
+  border-color: rgba(239, 68, 68, 0.25) !important;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.12), inset 0 0 15px rgba(6, 182, 212, 0.04);
+  border-color: rgba(6, 182, 212, 0.25) !important;
+}
+
+/* Glowing text shadows */
+.text-neon-cyan {
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.55);
+}
+.text-neon-green {
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+}
+.text-neon-orange {
+  text-shadow: 0 0 8px rgba(249, 115, 22, 0.55);
+}
+.text-neon-red {
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.55);
+}
+
+/* Animated Neon Border Grid Effects */
+@keyframes flow-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-glow-border {
+  background-size: 200% 200%;
+  animation: flow-border 8s ease infinite;
+}
+
+/* Pulse Glows */
+@keyframes pulse-cyan {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(6, 182, 212, 0.15);
+    border-color: rgba(6, 182, 212, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.45);
+    border-color: rgba(6, 182, 212, 0.45);
+  }
+}
+
+.pulse-border-cyan {
+  animation: pulse-cyan 3.5s infinite;
+}
+
+/* Aurora background drift overlay helper */
+.aurora-accent {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.07) 0%, transparent 60%);
+  filter: blur(50px);
+}
