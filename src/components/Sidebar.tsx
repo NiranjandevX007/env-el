@@ -17,7 +17,7 @@ import {
   Menu,
   X,
   Radio,
-  Tv
+  Award
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
